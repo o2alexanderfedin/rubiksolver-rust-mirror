@@ -37,12 +37,7 @@ pub(crate) extern "C" fn __main_inner() -> i32 {
         let x: *const EcubeStruct =
             heap_delete_min(unsafe { &mut *unexplored }) as *const EcubeStruct;
         hash_delete(unexplored_hash, x as *const (), Some(ecube_compare_equal));
-        {
-            let __p = &mut count_unexplored;
-            let __t = *__p;
-            *__p -= 1;
-            __t
-        };
+        count_unexplored -= 1;
         unsafe {
             printf(
                 c"Entropy of x: %d\n".as_ptr() as *mut i8 as *const i8,
@@ -54,12 +49,7 @@ pub(crate) extern "C" fn __main_inner() -> i32 {
             unsafe { exit(0) };
         }
         hash_insert(explored_hash, x as *const ());
-        {
-            let __p = &mut count_explored;
-            let __t = *__p;
-            *__p += 1;
-            __t
-        };
+        count_explored += 1;
         unsafe {
             printf(
                 c"Explored nodes = %6d\n".as_ptr() as *mut i8 as *const i8,
@@ -101,31 +91,16 @@ pub(crate) extern "C" fn __main_inner() -> i32 {
                                 {
                                     heap_insert(unexplored, y as *const ());
                                     hash_insert(unexplored_hash, y as *const ());
-                                    {
-                                        let __p = &mut count_unexplored;
-                                        let __t = *__p;
-                                        *__p += 1;
-                                        __t
-                                    };
+                                    count_unexplored += 1;
                                 }
                                 break '__c77;
                             }
-                            {
-                                let __p = &mut dir;
-                                let __t = *__p;
-                                *__p = (*__p).wrapping_add(1);
-                                __t
-                            };
+                            dir = dir.wrapping_add(1);
                         }
                     }
                     break '__c76;
                 }
-                {
-                    let __p = &mut face;
-                    let __t = *__p;
-                    *__p = (*__p).wrapping_add(1);
-                    __t
-                };
+                face = face.wrapping_add(1);
             }
         }
     }

@@ -286,12 +286,7 @@ pub(crate) extern "C" fn hash_free(hash: HashT) -> () {
                 }
                 break '__c11;
             }
-            {
-                let __p = &mut i;
-                let __t = *__p;
-                *__p += 1;
-                __t
-            };
+            i += 1;
         }
     }
     unsafe { free(unsafe { (*hash).buckets } as *mut ()) };

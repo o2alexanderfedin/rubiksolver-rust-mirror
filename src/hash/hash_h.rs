@@ -1,7 +1,7 @@
 use super::*;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BucketElementStruct {
     pub(crate) element: *mut (),
     pub(crate) next: *mut BucketElementStruct,

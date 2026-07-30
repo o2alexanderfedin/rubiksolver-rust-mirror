@@ -34,7 +34,7 @@ pub(crate) type Rotation = u32;
 pub(crate) type CubeT = *mut *mut Color;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcubeStruct {
     pub(crate) cube: CubeT,
     pub(crate) entropy: i32,

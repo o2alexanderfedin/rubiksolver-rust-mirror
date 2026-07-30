@@ -32,22 +32,12 @@ pub(crate) extern "C" fn populate_initial() -> CubeT {
                             };
                             break '__c22;
                         }
-                        {
-                            let __p = &mut pos;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        pos += 1;
                     }
                 }
                 break '__c21;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     return cube;
@@ -82,22 +72,12 @@ pub(crate) extern "C" fn populate_specific(data: *const [u32; 8]) -> CubeT {
                             };
                             break '__c24;
                         }
-                        {
-                            let __p = &mut pos;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        pos += 1;
                     }
                 }
                 break '__c23;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     return cube;
@@ -128,32 +108,17 @@ pub(crate) extern "C" fn cube_hash(cube: CubeT) -> u32 {
                                     }
                                 } != face
                             {
-                                {
-                                    let __p = &mut hash;
-                                    let __t = *__p;
-                                    *__p = (*__p).wrapping_add(1);
-                                    __t
-                                };
+                                hash = hash.wrapping_add(1);
                             }
                             hash = hash << 1;
                             break '__c26;
                         }
-                        {
-                            let __p = &mut pos;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        pos += 1;
                     }
                 }
                 break '__c25;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     return hash;
@@ -180,30 +145,19 @@ pub(crate) extern "C" fn find_entropy(cube: CubeT) -> i32 {
                             } != face
                             {
                                 {
-                                    let __p = &mut count;
-                                    let __t = *__p;
-                                    *__p += 1;
-                                    __t
+                                    let __old = count;
+                                    count += 1;
+                                    __old
                                 };
                             }
                             break '__c28;
                         }
-                        {
-                            let __p = &mut pos;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        pos += 1;
                     }
                 }
                 break '__c27;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     return count;
@@ -211,9 +165,13 @@ pub(crate) extern "C" fn find_entropy(cube: CubeT) -> i32 {
 
 pub(crate) extern "C" fn ecube_init(cube: CubeT) -> EcubeT {
     let ecube: EcubeT = unsafe { malloc(core::mem::size_of::<EcubeStruct>() as u64) } as EcubeT;
-    unsafe { (*ecube).cube = cube };
-    unsafe { (*ecube).entropy = find_entropy(cube) };
-    unsafe { (*ecube).hash = cube_hash(cube) as i32 };
+    unsafe {
+        *ecube = EcubeStruct {
+            cube: cube,
+            entropy: find_entropy(cube),
+            hash: cube_hash(cube) as i32,
+        }
+    };
     return ecube;
 }
 
@@ -247,22 +205,12 @@ pub(crate) extern "C" fn cube_clone(cube: CubeT) -> CubeT {
                             };
                             break '__c30;
                         }
-                        {
-                            let __p = &mut pos;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        pos += 1;
                     }
                 }
                 break '__c29;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     return new_cube;
@@ -689,12 +637,7 @@ pub(crate) extern "C" fn print_cube(cube: CubeT) -> () {
                 unsafe { printf(c"-----\n".as_ptr() as *mut i8 as *const i8) };
                 break '__c49;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
 }
@@ -1434,12 +1377,7 @@ pub(crate) extern "C" fn cube_free(cube: CubeT) -> () {
                 unsafe { free(unsafe { *cube.add(face as usize) } as *mut ()) };
                 break '__c74;
             }
-            {
-                let __p = &mut face;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            face = face.wrapping_add(1);
         }
     }
     unsafe { free(cube as *mut ()) };
